@@ -44,7 +44,7 @@ services:
       GATEWAY_LOG_MAX_MB: "10"
       NODE_OPTIONS: --max-old-space-size=96
       # CService Postgres & ZNC Automation
-      PG_HOST: "10.0.7.2"
+      PG_HOST: "nc-ircd"   # DB shares the nc-ircd network namespace; the name survives IP changes
       PG_PORT: "5432"
       PG_USER: "gnuworld"
       PG_DATABASE: "cservice"
