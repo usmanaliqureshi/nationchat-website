@@ -1,0 +1,90 @@
+# NationCHAT webchat gateway on the hub (newyork.nationchat.org).
+#
+# Self-contained: its own compose project, no published ports. It joins the
+# existing nationchat-hub_default network only, where Caddy reaches it as
+# nationchat-gateway:3001 and it reaches the IRCd as nc-ircd:6667. Nothing in
+# the other stacks is modified.
+#
+#   docker compose -p nationchat-gateway up -d --build
+#   docker compose -p nationchat-gateway logs --tail 50
+#
+# Secrets (WEBIRC_PASSWORD) go in ./gateway.env, which is chmod 600 and never
+# committed.
+
+name: nationchat-gateway
+
+services:
+  gateway:
+    build: ./app
+    image: nationchat/webchat-gateway:latest
+    container_name: nationchat-gateway
+    restart: unless-stopped
+    env_file:
+      - path: ./gateway.env
+        required: false
+    environment:
+      NODE_ENV: production
+      GATEWAY_PORT: "3001"
+      # Only the website may open webchat sessions.
+      CORS_ORIGIN: https://nationchat.org,https://www.nationchat.org
+      # Caddy is the only client; it appends the visitor IP to X-Forwarded-For.
+      TRUST_PROXY: "true"
+      MAX_CONN_PER_IP: "5"
+      MAX_TOTAL_CONN: "300"
+      IRC_SERVER: irc.nationchat.org
+      # Hub only. The IRCd here has the WebIRC block, so users show their real
+      # IP. sanjose is a friend's leaf we must not configure (no WebIRC there),
+      # and nuremberg has no DNS, so neither is offered.
+      ALLOWED_SERVERS: irc.nationchat.org,irc6.nationchat.org,newyork.nationchat.org,newyork6.nationchat.org
+      IRC_PORT: "6667"
+      IRC_USE_SSL: "false"   # internal Docker network only, never leaves the host
+      # Names users can pick that live on this box: dial the IRCd container directly.
+      IRC_SERVER_ALIASES: irc.nationchat.org=nc-ircd,newyork.nationchat.org=nc-ircd,irc6.nationchat.org=nc-ircd,newyork6.nationchat.org=nc-ircd
+      GATEWAY_LOG_FILE: /app/logs/gateway.log
+      GATEWAY_LOG_MAX_MB: "10"
+      NODE_OPTIONS: --max-old-space-size=96
+      # CService Postgres & ZNC Automation
+      PG_HOST: "10.0.7.2"
+      PG_PORT: "5432"
+      PG_USER: "gnuworld"
+      PG_DATABASE: "cservice"
+      ZNC_HOST: "10.0.7.1"
+      ZNC_PORT: "4321"
+      ZNC_USER: "nationbnc"
+      ZNC_SPOOL_DIR: "/var/spool/nationchat"
+    networks:
+      hub:
+        # Pinned: the IRCd's WebIRC block trusts exactly this address.
+        ipv4_address: 10.0.7.4
+    expose:
+      - "3001"
+    volumes:
+      - logs:/app/logs
+      - /var/spool/nationchat:/var/spool/nationchat
+    # Hardening: nothing to write outside the log volume and /tmp, no Linux
+    # capabilities, no privilege escalation, bounded memory and processes so
+    # it can never starve the IRCd on this 1 vCPU / 1 GB machine.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 160m
+    memswap_limit: 160m
+    pids_limit: 64
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  hub:
+    name: nationchat-hub_default
+    external: true
+
+volumes:
+  logs:

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webchat - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4' },
+                        dark: { bg: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            overflow: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="h-screen flex flex-col">
+
+    <!-- Compact Header -->
+    <header class="h-16 flex-none glass-nav z-50 flex items-center justify-between px-6">
+        <a href="index.html" class="flex items-center gap-3">
+            <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-sm font-bold">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="font-display font-bold text-lg text-white">Nation<span
+                    class="text-neon-cyan">CHAT</span></span>
+        </a>
+        <div class="flex items-center gap-4">
+            <span class="text-green-500 text-xs font-mono"><i class="fa-solid fa-signal"></i> CONNECTED</span>
+            <a href="index.html" class="text-gray-400 hover:text-white transition-colors"><i
+                    class="fa-solid fa-xmark text-xl"></i></a>
+        </div>
+    </header>
+
+    <!-- Chat Interface -->
+    <main class="flex-grow relative bg-black">
+        <iframe src="https://kiwiirc.com/nextclient/#irc://irc.nationchat.org:6697/#NationCHAT?nick=NationUser?"
+            class="absolute inset-0 w-full h-full border-0"></iframe>
+    </main>
+
+</body>
+
+</html>

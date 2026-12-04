@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routing - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4', green: '#22c55e' },
+                        dark: { bg: '#020617', card: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white">Nation<span
+                        class="text-neon-cyan">CHAT</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Home</a>
+                <a href="servers.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Servers</a>
+                <a href="routing.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg transition-all">Routing</a>
+                <a href="contact.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Link <span
+                    class="text-neon-green">Application</span></h1>
+            <p class="text-gray-400">Join the network as a server operator.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Requirements -->
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold text-white mb-4">Linking Requirements</h3>
+
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
+                    <div class="text-neon-cyan text-xl mt-1"><i class="fa-solid fa-server"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white">Dedicated Hardware</h4>
+                        <p class="text-gray-400 text-sm">VPS or Dedicated server with at least 2 vCores and 4GB RAM. No
+                            shared hosting.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
+                    <div class="text-neon-cyan text-xl mt-1"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white">High Uptime</h4>
+                        <p class="text-gray-400 text-sm">Must guarantee 99.9% uptime. Frequent splits will result in
+                            delinking.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
+                    <div class="text-neon-cyan text-xl mt-1"><i class="fa-solid fa-code"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white">UnrealIRCd 6+</h4>
+                        <p class="text-gray-400 text-sm">We only link with the latest stable version of UnrealIRCd and
+                            Anope services.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Form -->
+            <div class="glass-card p-8 rounded-2xl">
+                <form class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Admin Nickname</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl glass-input">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Server Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl glass-input"
+                            placeholder="irc.yourdomain.com">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Server Location</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl glass-input" placeholder="City, Country">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-400 uppercase">Technical Details</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-xl glass-input"
+                            placeholder="Hardware specs, uplink speed..."></textarea>
+                    </div>
+                    <button
+                        class="w-full py-3 rounded-xl bg-gradient-to-r from-neon-green to-emerald-600 text-white font-bold shadow-lg shadow-green-900/20 hover:shadow-green-900/40 hover:-translate-y-1 transition-all">Submit
+                        Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg border-t border-white/5 py-10 text-center text-gray-600">
+        <p>&copy; 2026 NationCHAT Protocol.</p>
+    </footer>
+
+</body>
+
+</html>

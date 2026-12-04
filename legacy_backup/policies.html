@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4', red: '#ef4444' },
+                        dark: { bg: '#020617', card: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p,
+        li {
+            color: #9ca3af;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white">Nation<span
+                        class="text-neon-cyan">CHAT</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Home</a>
+                <a href="help.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Help</a>
+                <a href="policies.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg transition-all">Policies</a>
+                <a href="contact.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Network <span
+                        class="text-neon-red">Directives</span></h1>
+                <p class="text-gray-400">Terms of Service, Privacy Policy, and Code of Conduct.</p>
+            </div>
+
+            <div class="glass-card p-10 rounded-2xl">
+                <div class="border-b border-white/10 pb-8 mb-8">
+                    <h2 class="mt-0 text-2xl text-neon-cyan">1. Acceptable Use Policy</h2>
+                    <p>By connecting to NationCHAT, you agree to treat all users with respect and dignity. Harassment,
+                        hate speech, and spamming are strictly prohibited and will result in an immediate K-line
+                        (Network Ban).</p>
+                    <ul>
+                        <li>No distribution of illegal content or malware.</li>
+                        <li>No unauthorized botnets or drone connections.</li>
+                        <li>No ban evasion or proxy abuse.</li>
+                    </ul>
+                </div>
+
+                <div class="border-b border-white/10 pb-8 mb-8">
+                    <h2 class="mt-0 text-2xl text-neon-purple">2. Privacy & Data Retention</h2>
+                    <p>We value your privacy. NationCHAT operates with a strict "No Logs" policy for private messages.
+                        Channel logs may be kept by channel owners via third-party bots, which is outside our control.
+                    </p>
+                    <p>We only store connection metadata (IP address, timestamp) for 30 days to assist with abuse
+                        prevention.</p>
+                </div>
+
+                <div>
+                    <h2 class="mt-0 text-2xl text-neon-red">3. Staff Authority</h2>
+                    <p>Network operators (IRCops) have the final say in all disputes. Their decisions are binding and
+                        intended to keep the network safe for everyone.</p>
+                    <p>If you believe you were banned unfairly, please submit an appeal via the <a href="contact.html"
+                            class="text-neon-cyan underline">Contact Page</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg border-t border-white/5 py-10 text-center text-gray-600">
+        <p>&copy; 2026 NationCHAT Protocol.</p>
+    </footer>
+
+</body>
+
+</html>

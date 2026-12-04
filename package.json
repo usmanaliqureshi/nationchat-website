@@ -1,0 +1,39 @@
+{
+    "name": "nationchat-web",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+    "build:prod": "NEXT_PUBLIC_GATEWAY_URL=https://gateway.nationchat.org NEXT_PUBLIC_SITE_URL=https://nationchat.org next build",
+        "start": "next start",
+        "lint": "eslint ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "GPL-3.0-only",
+    "dependencies": {
+        "d3-geo": "^3.1.1",
+        "next": "^16.3.6",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "socket.io-client": "^4.8.3",
+        "topojson-client": "^3.1.0",
+        "world-atlas": "^2.0.2"
+    },
+    "devDependencies": {
+        "@types/d3-geo": "^3.1.1",
+        "@types/node": "^20.10.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@types/topojson-client": "^3.1.5",
+        "@types/topojson-specification": "^1.0.5",
+        "autoprefixer": "^10.4.16",
+        "eslint": "^9.39.5",
+        "eslint-config-next": "^16.3.6",
+        "postcss": "^8.4.31",
+        "tailwindcss": "^3.3.0",
+        "typescript": "^5.3.0"
+    }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4', pink: '#ec4899' },
+                        dark: { bg: '#020617', card: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .role-badge {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white">Nation<span
+                        class="text-neon-cyan">CHAT</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Home</a>
+                <a href="servers.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Servers</a>
+                <a href="staff.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg transition-all">Staff</a>
+                <a href="teams.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Teams</a>
+                <a href="contact.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Network <span
+                    class="text-neon-purple">Command</span></h1>
+            <p class="text-gray-400">The dedicated individuals who maintain the protocol.</p>
+        </div>
+
+        <!-- Founders -->
+        <div class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-neon-purple pl-4">Founders & Root Admins
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Member 1 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:bg-white/5 transition-colors">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                        class="w-16 h-16 rounded-full border-2 border-neon-purple">
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Alex Johnson</h3>
+                        <span class="text-neon-purple text-xs font-bold uppercase tracking-wider">Network Founder</span>
+                        <p class="text-gray-500 text-xs mt-1">Infrastructure Lead</p>
+                    </div>
+                </div>
+                <!-- Member 2 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:bg-white/5 transition-colors">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                        class="w-16 h-16 rounded-full border-2 border-neon-purple">
+                    <div>
+                        <h3 class="font-bold text-white text-lg">Sarah Williams</h3>
+                        <span class="text-neon-purple text-xs font-bold uppercase tracking-wider">Co-Founder</span>
+                        <p class="text-gray-500 text-xs mt-1">Community Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services -->
+        <div class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-neon-cyan pl-4">Services & Development</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Member 3 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:bg-white/5 transition-colors">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg"
+                        class="w-14 h-14 rounded-full border-2 border-neon-cyan">
+                    <div>
+                        <h3 class="font-bold text-white">Michael Chen</h3>
+                        <span class="text-neon-cyan text-xs font-bold uppercase tracking-wider">Lead Dev</span>
+                    </div>
+                </div>
+                <!-- Member 4 -->
+                <div class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:bg-white/5 transition-colors">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                        class="w-14 h-14 rounded-full border-2 border-neon-cyan">
+                    <div>
+                        <h3 class="font-bold text-white">Emily Rodriguez</h3>
+                        <span class="text-neon-cyan text-xs font-bold uppercase tracking-wider">Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Mods -->
+        <div class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-neon-pink pl-4">Global Moderators</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="glass-card p-4 rounded-xl text-center">
+                    <div
+                        class="w-12 h-12 bg-gray-700 rounded-full mx-auto mb-2 flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-user"></i></div>
+                    <h3 class="text-white font-medium text-sm">DarkSoul</h3>
+                    <span class="text-neon-pink text-[10px] uppercase">Moderator</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center">
+                    <div
+                        class="w-12 h-12 bg-gray-700 rounded-full mx-auto mb-2 flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-user"></i></div>
+                    <h3 class="text-white font-medium text-sm">Viper</h3>
+                    <span class="text-neon-pink text-[10px] uppercase">Moderator</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center">
+                    <div
+                        class="w-12 h-12 bg-gray-700 rounded-full mx-auto mb-2 flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-user"></i></div>
+                    <h3 class="text-white font-medium text-sm">Lumina</h3>
+                    <span class="text-neon-pink text-[10px] uppercase">Moderator</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg border-t border-white/5 py-10 text-center text-gray-600">
+        <p>&copy; 2026 NationCHAT Protocol.</p>
+    </footer>
+
+</body>
+
+</html>

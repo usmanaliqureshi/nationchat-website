@@ -1,0 +1,23 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "node --watch server.js",
+    "start": "node server.js",
+    "chatlog": "bash -c 'trap \"exit 0\" INT TERM; node server.js & SRVPID=$!; sleep 1; mkdir -p logs; touch logs/gateway.log; tail -f logs/gateway.log; kill $SRVPID 2>/dev/null'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "irc-framework": "^4.14.0",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.3"
+  }
+}

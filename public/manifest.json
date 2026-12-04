@@ -1,0 +1,30 @@
+{
+  "name": "NationCHAT IRC Network",
+  "short_name": "NationCHAT",
+  "description": "The Place Where Fun Begins - Premier Modern IRC Network & Webchat",
+  "start_url": "/webchat",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1511",
+  "theme_color": "#335a47",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "social",
+    "entertainment",
+    "utilities"
+  ]
+}

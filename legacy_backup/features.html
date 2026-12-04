@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4', blue: '#3b82f6' },
+                        dark: { bg: '#020617', card: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white">Nation<span
+                        class="text-neon-cyan">CHAT</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Home</a>
+                <a href="features.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg transition-all">Features</a>
+                <a href="webchat.html"
+                    class="px-6 py-2 rounded-lg bg-white text-black font-bold text-sm transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:-translate-y-0.5">Connect</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Core <span
+                    class="text-neon-cyan">Capabilities</span></h1>
+            <p class="text-gray-400">Why NationCHAT is the preferred network for thousands.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-purple/20 flex items-center justify-center text-neon-purple text-xl mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">DDoS Protection</h3>
+                <p class="text-gray-400 text-sm">Enterprise-grade mitigation across all entry nodes ensures your
+                    connection stays up regardless of attacks.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-cyan/20 flex items-center justify-center text-neon-cyan text-xl mb-4">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Modern IRCv3</h3>
+                <p class="text-gray-400 text-sm">Full support for the latest IRCv3 specifications including SASL,
+                    message tags, and capabilities negotiation.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-blue/20 flex items-center justify-center text-neon-blue text-xl mb-4">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Mobile Optimized</h3>
+                <p class="text-gray-400 text-sm">Our web client and recommended apps provide a seamless experience on
+                    iOS and Android devices.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-purple/20 flex items-center justify-center text-neon-purple text-xl mb-4">
+                    <i class="fa-solid fa-language"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">UTF-8 Native</h3>
+                <p class="text-gray-400 text-sm">Chat in any language with full UTF-8 character support in channels and
+                    nicknames.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-cyan/20 flex items-center justify-center text-neon-cyan text-xl mb-4">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Channel Services</h3>
+                <p class="text-gray-400 text-sm">Powerful ChanServ tools to manage bans, access lists, and topic
+                    controls effortlessly.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div
+                    class="w-12 h-12 rounded-lg bg-neon-blue/20 flex items-center justify-center text-neon-blue text-xl mb-4">
+                    <i class="fa-solid fa-file-shield"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Strict Privacy</h3>
+                <p class="text-gray-400 text-sm">We do not log private messages. IP addresses are masked by default for
+                    all users.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg border-t border-white/5 py-10 text-center text-gray-600">
+        <p>&copy; 2026 NationCHAT Protocol.</p>
+    </footer>
+
+</body>
+
+</html>

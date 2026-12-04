@@ -1,0 +1,18 @@
+# --- gateway.nationchat.org : NationCHAT webchat gateway (Socket.IO) ---
+# Stack: ~/nationchat-gateway on the hub (compose project nationchat-gateway),
+# container nationchat-gateway on nationchat-hub_default. It publishes no
+# ports; Caddy is the only way in.
+#
+# ⚠️ Activate only after gateway.nationchat.org has an A record pointing at
+#    202.61.243.14, otherwise the ACME challenge fails (see the notes above).
+gateway.nationchat.org {
+	import security
+	import logging
+
+	reverse_proxy nationchat-gateway:3001 {
+		# A Caddy reload normally closes every open WebSocket, which would
+		# disconnect all webchat users whenever any site on this proxy is
+		# changed. Keep existing chats alive across reloads.
+		stream_close_delay 8h
+	}
+}

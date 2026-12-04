@@ -1,0 +1,927 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NationCHAT - Premium Design System
+   ============================================================ */
+
+:root {
+    --bg-main: #f3f1e9;
+    --bg-alt: #faf9f3;
+    --text-primary: #0e1417;
+    --text-secondary: #4f5a5b;
+    --card-bg: #faf9f3;
+    --card-border: #dedbd0;
+    --nav-bg: rgba(243, 241, 233, 0.94);
+    --border-color: #dbdbd1;
+    --feature-bg: #edede4;
+    --input-bg: #ffffff;
+    --footer-bg: #e9e7dc;
+    --glow-strength: 0.25;
+    --hero-bg: #f1efe7;
+    --hero-bg-top: #f6f4ec;
+    --chip-bg: rgba(14, 20, 23, 0.055);
+
+    /* Editorial forest brand tokens (hero redesign) */
+    --forest: #335a47;          /* top strip, primary buttons */
+    --forest-hover: #2b4c3c;
+    --forest-ink: #1c362b;      /* header CTA, dark panels */
+    --accent: #177a58;          /* eyebrows, links, live dots */
+    --icon-green: #17402f;      /* outline feature icons */
+    --ink: #0e1417;
+    --ghost-border: #5d766d;    /* secondary button outline on cream */
+
+    /* Terminal (dark chat mock) tokens */
+    --term-bg: #12171b;
+    --term-panel: #1a2227;
+    --term-border: #2b343a;
+    --term-line: #242d32;
+    --term-text: #d7ddda;
+    --term-muted: #7b868b;
+    --term-live: #45c980;
+
+    /* Header metrics (consumed by PageLayout offset) */
+    --nc-header-h: 109px;
+
+    /* Accent tokens (RGB channels) - forest editorial default */
+    --nc-purple: 51 90 71;
+    --nc-cyan: 23 122 88;
+    --nc-pink: 180 83 9;
+    --nc-green: 22 101 52;
+    --nc-yellow: 202 138 4;
+    --nc-red: 185 28 28;
+    --nc-blue: 30 64 175;
+    --nc-orange: 194 65 12;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --nc-header-h: 130px;
+    }
+}
+
+/* ============================================================
+   Color schemes - flat, gradient-free palettes.
+   Pick one with the scheme switcher in the header.
+   Each scheme keeps a cohesive single-hue family so even the
+   occasional two-tone accent stays tonal instead of rainbow.
+   ============================================================ */
+html[data-scheme='ocean'] {
+    --nc-purple: 124 58 237;
+    --nc-cyan: 8 145 178;
+    --nc-pink: 219 39 119;
+    --nc-green: 22 163 74;
+    --nc-yellow: 202 138 4;
+    --nc-red: 220 38 38;
+    --nc-blue: 37 99 235;
+    --nc-orange: 234 88 12;
+}
+
+html[data-scheme='forest'] {
+    --nc-purple: 21 128 61;
+    --nc-cyan: 13 148 136;
+    --nc-pink: 101 163 13;
+    --nc-green: 22 163 74;
+    --nc-yellow: 161 98 7;
+    --nc-red: 185 28 28;
+    --nc-blue: 30 141 127;
+    --nc-orange: 180 83 9;
+}
+
+html[data-scheme='indigo'] {
+    --nc-purple: 99 102 241;
+    --nc-cyan: 34 211 238;
+    --nc-pink: 217 70 239;
+    --nc-green: 52 211 153;
+    --nc-yellow: 250 204 21;
+    --nc-red: 239 68 68;
+    --nc-blue: 59 130 246;
+    --nc-orange: 249 115 22;
+}
+
+html[data-scheme='amber'] {
+    --nc-purple: 217 119 6;
+    --nc-cyan: 234 179 8;
+    --nc-pink: 245 158 11;
+    --nc-green: 202 138 4;
+    --nc-yellow: 250 204 21;
+    --nc-red: 220 38 38;
+    --nc-blue: 180 83 9;
+    --nc-orange: 249 115 22;
+}
+
+html[data-scheme='crimson'] {
+    --nc-purple: 190 18 60;
+    --nc-cyan: 220 38 38;
+    --nc-pink: 225 29 72;
+    --nc-green: 239 68 68;
+    --nc-yellow: 251 146 60;
+    --nc-red: 220 38 38;
+    --nc-blue: 185 28 28;
+    --nc-orange: 249 115 22;
+}
+
+.dark {
+    --bg-main: #0d1511;
+    --bg-alt: #111b15;
+    --text-primary: #f2f6f2;
+    --text-secondary: #93a79b;
+    --card-bg: #121c16;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --nav-bg: rgba(13, 21, 17, 0.92);
+    --border-color: rgba(255, 255, 255, 0.09);
+    --feature-bg: #101a14;
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --footer-bg: #0a120d;
+    --glow-strength: 0.35;
+    --hero-bg: #0d1511;
+    --hero-bg-top: #0d1511;
+    --chip-bg: rgba(255, 255, 255, 0.06);
+
+    --forest: #2d5140;
+    --forest-hover: #37624d;
+    --forest-ink: #101d16;
+    --accent: #5fc096;
+    --icon-green: #67c79a;
+    --ink: #f2f6f2;
+    --ghost-border: rgba(255, 255, 255, 0.22);
+
+    --nc-purple: 92 184 140;
+    --nc-cyan: 95 192 150;
+}
+
+/* ============================================================
+   Webchat window - light/dark aware.
+   The webchat UI uses these vars instead of hardcoded colors so
+   the theme toggle affects it just like the rest of the site.
+   ============================================================ */
+.webchat-window {
+    --wc-bg: #f3f1e9;
+    --wc-panel: #faf9f3;
+    --wc-elev: #edede4;
+    --wc-active: #e6e4d8;
+    --wc-hover: rgba(14, 20, 23, 0.06);
+    --wc-border: #dedbd0;
+    --wc-text: #0e1417;
+    --wc-muted: #4f5a5b;
+    --wc-strong: #1c362b;
+    --wc-accent: #177a58;
+    --wc-accent-soft: rgba(23, 122, 88, 0.12);
+    --wc-accent-line: rgba(23, 122, 88, 0.38);
+}
+.dark .webchat-window {
+    --wc-bg: #0d1511;
+    --wc-panel: #111b15;
+    --wc-elev: #16221a;
+    --wc-active: #1c2e23;
+    --wc-hover: rgba(255, 255, 255, 0.06);
+    --wc-border: rgba(255, 255, 255, 0.09);
+    --wc-text: #f2f6f2;
+    --wc-muted: #93a79b;
+    --wc-strong: #5fc096;
+    --wc-accent: #5fc096;
+    --wc-accent-soft: rgba(95, 192, 150, 0.14);
+    --wc-accent-line: rgba(95, 192, 150, 0.42);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-secondary) transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(51, 90, 71, 0.28);
+    color: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(var(--nc-purple) / 0.4);
+    border-radius: 99px;
+    border: 2px solid var(--bg-main);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--nc-purple) / 0.65);
+}
+
+:focus-visible {
+    outline: 2px solid rgb(var(--nc-cyan) / 0.7);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ================= Layout primitives ================= */
+
+/* Editorial container - 78px gutters at desktop, matching the redesign grid. */
+.nc-container {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+}
+@media (min-width: 1024px) {
+    .nc-container {
+        padding-inline: 4.875rem;
+    }
+}
+
+/* Mono eyebrow label ("THE IRC NETWORK FOR REAL COMMUNITIES") */
+.eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.155em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Hero photo fade: blends the conifer photo into the section background */
+.hero-photo-fade {
+    background: linear-gradient(
+        90deg,
+        var(--hero-bg) 0%,
+        rgba(241, 239, 231, 0.85) 8%,
+        rgba(241, 239, 231, 0) 30%
+    );
+}
+.dark .hero-photo-fade {
+    background: linear-gradient(
+        90deg,
+        var(--hero-bg) 0%,
+        rgba(13, 21, 17, 0.85) 8%,
+        rgba(13, 21, 17, 0) 30%
+    );
+}
+
+/* Atmospheric mist over the hero photo (matches the mock-up's hazy treatment) */
+.hero-photo-haze {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(228, 231, 222, 0.62) 0%,
+            rgba(228, 231, 222, 0.34) 6%,
+            rgba(228, 231, 222, 0) 14%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(241, 239, 231, 0.94) 0%,
+            rgba(241, 239, 231, 0.55) 5%,
+            rgba(241, 239, 231, 0.22) 8%,
+            rgba(241, 239, 231, 0) 10.5%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(228, 231, 222, 0.50) 0%,
+            rgba(228, 231, 222, 0.42) 35%,
+            rgba(228, 231, 222, 0.16) 82%,
+            rgba(228, 231, 222, 0.06) 100%
+        );
+}
+.dark .hero-photo-haze {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(16, 26, 21, 0.62) 0%,
+            rgba(16, 26, 21, 0.34) 6%,
+            rgba(16, 26, 21, 0) 14%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(13, 21, 17, 0.94) 0%,
+            rgba(13, 21, 17, 0.55) 5%,
+            rgba(13, 21, 17, 0) 10.5%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(16, 26, 21, 0.45) 0%,
+            rgba(16, 26, 21, 0.30) 82%,
+            rgba(16, 26, 21, 0.10) 100%
+        );
+}
+
+/* Thin outline icons for feature columns */
+.nc-icon {
+    color: var(--icon-green);
+}
+
+/* ================= Glass + surfaces ================= */
+
+.glass-nav {
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px rgba(13, 18, 33, calc(0.06 * var(--glow-strength)));
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.dark .glass-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.glass-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--nc-purple) / 0.4);
+    box-shadow: 0 14px 44px rgb(var(--nc-purple) / calc(0.14 * var(--glow-strength))), 0 4px 16px rgb(var(--nc-cyan) / calc(0.1 * var(--glow-strength)));
+}
+
+.glass-input {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(8px);
+}
+.glass-input:focus {
+    outline: none;
+    border-color: rgb(var(--nc-cyan) / 0.7);
+    box-shadow: 0 0 0 4px rgb(var(--nc-cyan) / 0.12), 0 0 18px rgb(var(--nc-cyan) / 0.18);
+}
+
+/* Gradient border helper */
+.gradient-border {
+    position: relative;
+}
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(var(--nc-purple) / 0.6), rgb(var(--nc-cyan) / 0.6), rgb(var(--nc-pink) / 0.6));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+    opacity: 1;
+}
+
+/* ================= Text effects ================= */
+
+.text-gradient {
+    color: rgb(var(--nc-purple));
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    animation: none;
+}
+
+.text-gradient-static {
+    color: rgb(var(--nc-purple));
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+}
+
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.section-eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 99px;
+    background: rgb(var(--nc-purple));
+}
+
+/* ================= Chips / badges / buttons ================= */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--chip-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-primary {
+    background: var(--forest);
+    color: #f4f7f4;
+    box-shadow: 0 1px 2px rgba(20, 33, 26, 0.12);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-primary:hover {
+    background: var(--forest-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(27, 58, 42, 0.22);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--ghost-border);
+    color: var(--ink);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: var(--forest);
+    color: var(--forest);
+}
+
+.dark .btn-primary {
+    background: var(--forest);
+    color: #f4f7f4;
+}
+.dark .btn-primary:hover {
+    background: var(--forest-hover);
+}
+
+.dark .btn-ghost {
+    background: transparent;
+    border-color: var(--ghost-border);
+    color: var(--text-primary);
+}
+.dark .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+/* ================= Hero / background FX ================= */
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgb(var(--nc-purple) / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--nc-cyan) / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: 0.55;
+    pointer-events: none;
+    animation: orb-drift 14s ease-in-out infinite alternate;
+}
+.orb.purple { background: rgb(var(--nc-purple) / 0.5); }
+.orb.cyan   { background: rgb(var(--nc-cyan) / 0.45); }
+.orb.pink   { background: rgb(var(--nc-pink) / 0.4); }
+
+/* Floating chat bubble card */
+.floating-msg {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ================= Animations ================= */
+
+@keyframes gradient-x {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+@keyframes orb-drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(30px, -24px) scale(1.08); }
+    100% { transform: translate(-24px, 18px) scale(0.95); }
+}
+
+@keyframes fade-in-down {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-down {
+    animation: fade-in-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scale-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+    animation: scale-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+@keyframes blink-dot {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+.animate-blink { animation: blink-dot 1.6s ease-in-out infinite; }
+
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer 2.4s linear infinite;
+}
+
+/* Reveal-on-scroll (toggle via JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger helper delays */
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+.delay-3 { transition-delay: 240ms; }
+
+/* ================= Misc ================= */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 160, 184, 0.5);
+    border-radius: 99px;
+    border: none;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mono-num {
+    font-variant-numeric: tabular-nums;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Server map (self-hosted SVG, see components/WorldMap.tsx)          */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --map-bg: #edede4;
+    --map-land: #d8d9cc;
+    --map-border: rgba(250, 249, 243, 0.95);
+    --map-grid: rgba(28, 54, 43, 0.08);
+    --map-link: #177a58;
+    --map-label: #1c362b;
+}
+.dark {
+    --map-bg: #101a14;
+    --map-land: #1e3327;
+    --map-border: rgba(16, 26, 20, 0.9);
+    --map-grid: rgba(255, 255, 255, 0.05);
+    --map-link: #5fc096;
+    --map-label: #e8f0ea;
+}
+.nc-worldmap-frame { background: var(--map-bg); }
+.nc-map-grid { fill: none; stroke: var(--map-grid); stroke-width: 0.6; }
+.nc-map-land { fill: var(--map-land); }
+.nc-map-border { fill: none; stroke: var(--map-border); stroke-width: 0.5; stroke-linejoin: round; }
+.nc-map-link {
+    fill: none;
+    stroke: var(--map-link);
+    stroke-width: 1.4;
+    stroke-opacity: 0.55;
+    stroke-dasharray: 6 8;
+    stroke-linecap: round;
+    animation: nc-map-flow 3s linear infinite;
+}
+@keyframes nc-map-flow { to { stroke-dashoffset: -28; } }
+.nc-map-dot { stroke: rgba(255, 255, 255, 0.95); stroke-width: 1.6; filter: drop-shadow(0 0 5px rgba(23, 122, 88, 0.55)); }
+.nc-map-pulse {
+    fill: none;
+    stroke: rgba(23, 122, 88, 0.6);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nc-pulse 2.4s ease-out infinite;
+}
+.nc-map-label {
+    fill: var(--map-label);
+    font-size: 13px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--map-bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+@keyframes nc-pulse {
+    0% { transform: scale(0.55); opacity: 0.95; }
+    70%, 100% { transform: scale(2.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nc-map-pulse, .nc-map-link { animation: none; }
+}
+
+/* ============================================================
+   Mobile App-Like Experience System
+   ============================================================ */
+.mobile-app-dock {
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-left {
+    animation: slideLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Touch optimization for mobile buttons & interactions */
+@media (max-width: 768px) {
+    button, a, input, select, textarea {
+        touch-action: manipulation;
+    }
+    body {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ============================================================
+   Inner pages - editorial primitives (shared by all sub pages)
+   ============================================================ */
+
+.nc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+}
+.nc-card-hover {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nc-card-hover:hover {
+    border-color: var(--forest);
+}
+.dark .nc-card-hover:hover {
+    border-color: var(--accent);
+}
+
+.nc-label {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.nc-prose {
+    font-size: 15.5px;
+    line-height: 28px;
+    color: var(--text-secondary);
+}
+.nc-pre {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px;
+    line-height: 22px;
+    white-space: pre-wrap;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: var(--forest-ink);
+    color: #d7ddda;
+    border: 1px solid #2b3f33;
+    overflow-x: auto;
+}
+.dark .nc-pre {
+    background: #0b1410;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.nc-prose > * + * {
+    margin-top: 16px;
+}
+.nc-prose h2,
+.nc-prose h3 {
+    font-family: var(--font-serif, Newsreader, Georgia, serif);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+.nc-prose h2 {
+    font-size: 28px;
+    margin-top: 34px;
+}
+.nc-prose h3 {
+    font-size: 21px;
+    margin-top: 28px;
+}
+.nc-prose strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+.nc-prose a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.nc-prose ul,
+.nc-prose ol {
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+}
+.nc-prose ul {
+    list-style: disc;
+}
+.nc-prose ol {
+    list-style: decimal;
+}
+.nc-prose code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9em;
+    background: var(--chip-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.nc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.nc-table th {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: left;
+    padding: 0 14px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+.nc-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    vertical-align: top;
+}
+.nc-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.nc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    background: transparent;
+}
+.nc-badge-accent {
+    color: var(--accent);
+    border-color: rgb(var(--nc-cyan) / 0.35);
+    background: rgb(var(--nc-cyan) / 0.08);
+}
+
+.nc-result {
+    border: 1px solid var(--border-color);
+    background: var(--feature-bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+.nc-result p {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    line-height: 20px;
+    font-style: normal;
+    color: var(--text-secondary);
+}
+
+.nc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+}
+.nc-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nc-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nc-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(var(--nc-cyan) / 0.12);
+}
+.nc-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}

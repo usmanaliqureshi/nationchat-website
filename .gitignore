@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Production build cache
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Logs
+*.log
+/tmp/nationchat-gateway*.log
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# Env files (secrets/config)
+.env
+.env.*
+!.env.example
+public/api/config.php
+
+# Editors
+.vscode/
+.idea/
+
+# ESLint cache
+.eslintcache
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# PM2
+.pm2/
+
+# Gateway runtime logs
+backend/logs/
+!.env.deploy.example
+scratch*.txt
+nationchat-backup.path
+__pycache__/
+*.pyc
+
+# Private: personal tooling and internal operations notes (kept on disk only)
+.commandcode/
+AGENTS.md
+docs/
+deploy/patch_cmaster.py

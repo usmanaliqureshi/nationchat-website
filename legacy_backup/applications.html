@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications - NationCHAT Protocol</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'], },
+                    colors: {
+                        neon: { purple: '#a855f7', cyan: '#06b6d4', yellow: '#facc15' },
+                        dark: { bg: '#020617', card: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white">Nation<span
+                        class="text-neon-cyan">CHAT</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Home</a>
+                <a href="staff.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Staff</a>
+                <a href="applications.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg transition-all">Join Us</a>
+                <a href="contact.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-all">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Open <span
+                    class="text-neon-yellow">Positions</span></h1>
+            <p class="text-gray-400">Want to help run the network? We are looking for volunteers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Position 1 -->
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-t-neon-cyan hover:bg-white/5 transition-all">
+                <h3 class="text-xl font-bold text-white mb-2">Help Team Member</h3>
+                <span
+                    class="text-xs font-bold text-neon-cyan uppercase tracking-wider bg-neon-cyan/10 px-2 py-1 rounded">Open</span>
+                <p class="text-gray-400 my-4 text-sm">Assist users in our #Help channel with connection issues, command
+                    syntax, and general troubleshooting.</p>
+                <a href="contact.html"
+                    class="block text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white text-sm font-bold transition-all">Apply
+                    Now</a>
+            </div>
+
+            <!-- Position 2 -->
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-t-neon-purple hover:bg-white/5 transition-all">
+                <h3 class="text-xl font-bold text-white mb-2">Network Moderator</h3>
+                <span
+                    class="text-xs font-bold text-gray-500 uppercase tracking-wider bg-white/10 px-2 py-1 rounded">Closed</span>
+                <p class="text-gray-400 my-4 text-sm">Monitor global channels for spam and abuse. Requires previous
+                    experience and strong references.</p>
+                <button disabled
+                    class="block w-full py-3 rounded-xl bg-white/5 text-gray-500 text-sm font-bold cursor-not-allowed">Applications
+                    Closed</button>
+            </div>
+
+            <!-- Position 3 -->
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-t-neon-yellow hover:bg-white/5 transition-all">
+                <h3 class="text-xl font-bold text-white mb-2">Content Writer</h3>
+                <span
+                    class="text-xs font-bold text-neon-yellow uppercase tracking-wider bg-neon-yellow/10 px-2 py-1 rounded">Open</span>
+                <p class="text-gray-400 my-4 text-sm">Write news updates, blog posts, and documentation articles for the
+                    website.</p>
+                <a href="contact.html"
+                    class="block text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white text-sm font-bold transition-all">Apply
+                    Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg border-t border-white/5 py-10 text-center text-gray-600">
+        <p>&copy; 2026 NationCHAT Protocol.</p>
+    </footer>
+
+</body>
+
+</html>

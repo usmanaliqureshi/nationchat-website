@@ -1,0 +1,314 @@
+# NationCHAT static site: Apache / LiteSpeed configuration for shared hosting.
+#
+# Keeps every URL of the old WordPress site working. Old addresses answer
+# with a permanent (301) redirect to their new home, so bookmarks, links from
+# other sites and search engine rankings carry over.
+#
+# The web root also holds separate PHP apps that are not part of this build
+# and must stay in place: /idlerpg/, /cstats/, /chat/ (old webchat and
+# generator, possibly embedded by other sites), /apply/, /wiki/, /bnc/,
+# /routing-com/, /status/, /userbase/, /stuff/, /smtpmail/, and
+# /wp-content/uploads/ (images that old posts and other sites link to).
+# No rule below touches them. scripts/deploy.py refuses to upload into them.
+
+Options -Indexes
+# index.html first, so the static site wins over WordPress's index.php in the
+# web root. index.php stays in the list: the PHP apps in subfolders (/idlerpg/,
+# /apply/, /chat/, /wiki/, ...) have no index.html and need it.
+DirectoryIndex index.html index.php
+DirectorySlash On
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# www.nationchat.org -> nationchat.org (WordPress used to do this in PHP).
+RewriteCond %{HTTP_HOST} ^www\.nationchat\.org$ [NC]
+RewriteRule ^(.*)$ https://nationchat.org/$1 [R=301,L]
+
+# HTTP -> HTTPS. The host already does this today; kept here so it survives
+# the switch. If the site sits behind a proxy that talks plain HTTP to the
+# server (e.g. Cloudflare "Flexible" SSL) this would loop: remove it then.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Old blog posts lived at /<slug>/; they are now under /news/<slug>/.
+RewriteRule ^1st-anniversary/?$ /news/1st-anniversary/ [R=301,L]
+RewriteRule ^2nd-anniversary/?$ /news/2nd-anniversary/ [R=301,L]
+RewriteRule ^blitzed-open-proxy-monitor-bopm-now-running-on-nationchat/?$ /news/blitzed-open-proxy-monitor-bopm-now-running-on-nationchat/ [R=301,L]
+RewriteRule ^bots-must-set-usermode-b-upon-connection/?$ /news/bots-must-set-usermode-b-upon-connection/ [R=301,L]
+RewriteRule ^bucharest-server-moving-to-a-new-data-center/?$ /news/bucharest-server-moving-to-a-new-data-center/ [R=301,L]
+RewriteRule ^channels-will-now-expire-after-40-days-of-not-being-used/?$ /news/channels-will-now-expire-after-40-days-of-not-being-used/ [R=301,L]
+RewriteRule ^clarification-regarding-bots-drones-or-clones/?$ /news/clarification-regarding-bots-drones-or-clones/ [R=301,L]
+RewriteRule ^delink-of-two-servers-and-removal-of-network-staff/?$ /news/delink-of-two-servers-and-removal-of-network-staff/ [R=301,L]
+RewriteRule ^dns-outage/?$ /news/dns-outage/ [R=301,L]
+RewriteRule ^excess-flood/?$ /news/excess-flood/ [R=301,L]
+RewriteRule ^expanding/?$ /news/expanding/ [R=301,L]
+RewriteRule ^goodbye-sandiego-nationchat-org/?$ /news/goodbye-sandiego-nationchat-org/ [R=301,L]
+RewriteRule ^happy-holidays-2015/?$ /news/happy-holidays-2015/ [R=301,L]
+RewriteRule ^happy-holidays-2016/?$ /news/happy-holidays-2016/ [R=301,L]
+RewriteRule ^happy-thanksgiving-2015/?$ /news/happy-thanksgiving-2015/ [R=301,L]
+RewriteRule ^happy-thanksgiving-2016/?$ /news/happy-thanksgiving-2016/ [R=301,L]
+RewriteRule ^hello-world/?$ /news/hello-world/ [R=301,L]
+RewriteRule ^help-a-central-nationchat-help-experience-channel/?$ /news/help-a-central-nationchat-help-experience-channel/ [R=301,L]
+RewriteRule ^idlerpg-contest/?$ /news/idlerpg-contest/ [R=301,L]
+RewriteRule ^nationchat-facebook-page/?$ /news/nationchat-facebook-page/ [R=301,L]
+RewriteRule ^nationchat-free-bnc-services/?$ /news/nationchat-free-bnc-services/ [R=301,L]
+RewriteRule ^nationchat-supports-vgt-project/?$ /news/nationchat-supports-vgt-project/ [R=301,L]
+RewriteRule ^new-server-online/?$ /news/new-server-online/ [R=301,L]
+RewriteRule ^news-channel-with-rss-feeds/?$ /news/news-channel-with-rss-feeds/ [R=301,L]
+RewriteRule ^protect-your-passwords/?$ /news/protect-your-passwords/ [R=301,L]
+RewriteRule ^proxies-and-tor/?$ /news/proxies-and-tor/ [R=301,L]
+RewriteRule ^public-channel-stats-live-for-all-channels/?$ /news/public-channel-stats-live-for-all-channels/ [R=301,L]
+RewriteRule ^quebec-new-server-linked/?$ /news/quebec-new-server-linked/ [R=301,L]
+RewriteRule ^sandiego-server-is-moving-to-a-new-data-center/?$ /news/sandiego-server-is-moving-to-a-new-data-center/ [R=301,L]
+RewriteRule ^security-configuration-change/?$ /news/security-configuration-change/ [R=301,L]
+RewriteRule ^servers-list-updated/?$ /news/servers-list-updated/ [R=301,L]
+RewriteRule ^teamspeak-voice-server/?$ /news/teamspeak-voice-server/ [R=301,L]
+RewriteRule ^the-idlerpg-game/?$ /news/the-idlerpg-game/ [R=301,L]
+RewriteRule ^virtual-host-vhost-feature-for-regular-users/?$ /news/virtual-host-vhost-feature-for-regular-users/ [R=301,L]
+RewriteRule ^we-replaced-bopm-with-iauthd-pl/?$ /news/we-replaced-bopm-with-iauthd-pl/ [R=301,L]
+RewriteRule ^we-want-you/?$ /news/we-want-you/ [R=301,L]
+RewriteRule ^webchat-generator-chat-room-for-your-site-visitors/?$ /news/webchat-generator-chat-room-for-your-site-visitors/ [R=301,L]
+
+# Individual FAQ entries were merged into one FAQ page.
+RewriteRule ^ppm-faq(/.*)?$ /help/faq/ [R=301,L]
+
+# WordPress archive, author and taxonomy pages.
+RewriteRule ^(tag|category|author)(/.*)?$ /news/ [R=301,L]
+RewriteRule ^news/page/[0-9]+/?$ /news/ [R=301,L]
+RewriteRule ^feed/?$ /feed.xml [R=301,L]
+RewriteRule ^events-calendar(/.*)?$ /events/ [R=301,L]
+RewriteRule ^page_keywords/(drones|dronebl)/?$ /dns-block-listing-dnsbl/ [R=301,L]
+RewriteRule ^page_keywords(/.*)?$ /nationchat-channel/ [R=301,L]
+RewriteRule ^testimonial-view(/.*)?$ / [R=301,L]
+
+# Redirects the old site already had.
+RewriteRule ^register/?$ /account/register/ [R=301,L]
+RewriteRule ^forgotten-password/?$ /account/forgot/ [R=301,L]
+RewriteRule ^stats/bot-commands/?$ /help/bot-commands/ [R=301,L]
+
+# Short links from the old site's link-shortener plugin (5-character codes),
+# each sent straight to the new address of its original target.
+RewriteRule ^04D8z/?$ /help/faq/ [R=301,L]
+RewriteRule ^0hsxt/?$ /contact/ [R=301,L]
+RewriteRule ^1REl6/?$ /staff/ripper/ [R=301,L]
+RewriteRule ^2ABee/?$ /routing/documentation/bandwidth-requirements/ [R=301,L]
+RewriteRule ^2Gvbo/?$ /help/faq/ [R=301,L]
+RewriteRule ^2Hgrv/?$ /request/vhost/ [R=301,L]
+RewriteRule ^30Hk1/?$ /account/forgot/ [R=301,L]
+RewriteRule ^3OscZ/?$ /help/faq/ [R=301,L]
+RewriteRule ^44LGM/?$ /request/bots/ [R=301,L]
+RewriteRule ^4Gyt3/?$ /account/ [R=301,L]
+RewriteRule ^4yssz/?$ /services/ [R=301,L]
+RewriteRule ^5IFeb/?$ /help/faq/ [R=301,L]
+RewriteRule ^5KOAE/?$ /help/faq/ [R=301,L]
+RewriteRule ^5werT/?$ /news/nationchat-free-bnc-services/ [R=301,L]
+RewriteRule ^6ejUB/?$ /routing/faq/ [R=301,L]
+RewriteRule ^6qwUN/?$ /news/sandiego-server-is-moving-to-a-new-data-center/ [R=301,L]
+RewriteRule ^6wIeq/?$ /staff/starrain/ [R=301,L]
+RewriteRule ^7OrSE/?$ /news/public-channel-stats-live-for-all-channels/ [R=301,L]
+RewriteRule ^8375x/?$ /teams/help-team/ [R=301,L]
+RewriteRule ^8nTNz/?$ /staff/side-kick/ [R=301,L]
+RewriteRule ^9mBDY/?$ /news/excess-flood/ [R=301,L]
+RewriteRule ^AEB1g/?$ /help/faq/ [R=301,L]
+RewriteRule ^AsA6I/?$ /news/happy-thanksgiving-2016/ [R=301,L]
+RewriteRule ^B7nRz/?$ /help/faq/ [R=301,L]
+RewriteRule ^BWz3a/?$ /news/dns-outage/ [R=301,L]
+RewriteRule ^CGZIH/?$ /staff/maya/ [R=301,L]
+RewriteRule ^CZt34/?$ /help/faq/ [R=301,L]
+RewriteRule ^ChNSD/?$ /forum/forum-lost-password-confirmation/ [R=301,L]
+RewriteRule ^CrXC2/?$ /news/2nd-anniversary/ [R=301,L]
+RewriteRule ^D00iT/?$ /forum/forum-register/ [R=301,L]
+RewriteRule ^D1Pmk/?$ / [R=301,L]
+RewriteRule ^DfaJC/?$ /routing/documentation/ [R=301,L]
+RewriteRule ^EQMjG/?$ /staff/oaric/ [R=301,L]
+RewriteRule ^EulWA/?$ /help/faq/ [R=301,L]
+RewriteRule ^G3zWa/?$ /help/faq/ [R=301,L]
+RewriteRule ^Gs6vx/?$ /news/expanding/ [R=301,L]
+RewriteRule ^Gty91/?$ /admin-tools/bncadduser/ [R=301,L]
+RewriteRule ^H1KJD/?$ /news/virtual-host-vhost-feature-for-regular-users/ [R=301,L]
+RewriteRule ^HqFJG/?$ /help/faq/ [R=301,L]
+RewriteRule ^IDET6/?$ /help/faq/ [R=301,L]
+RewriteRule ^Ib99f/?$ /staff/ircuser/ [R=301,L]
+RewriteRule ^IeIf4/?$ /routing/documentation/server-technical-requirements/ [R=301,L]
+RewriteRule ^J0Unz/?$ /training-session-2-answers/ [R=301,L]
+RewriteRule ^JdUQU/?$ /about-us/ [R=301,L]
+RewriteRule ^Jt8LY/?$ /training-session-2/ [R=301,L]
+RewriteRule ^KJRBy/?$ /help/faq/ [R=301,L]
+RewriteRule ^LRsH0/?$ /help/faq/ [R=301,L]
+RewriteRule ^M0JpU/?$ /account/complaints/ [R=301,L]
+RewriteRule ^MxJi1/?$ /help/faq/ [R=301,L]
+RewriteRule ^NA6ux/?$ /news/hello-world/ [R=301,L]
+RewriteRule ^NQ8Ci/?$ / [R=301,L]
+RewriteRule ^NWngM/?$ /routing/documentation/routing-com-channel-guidelines/ [R=301,L]
+RewriteRule ^Nrwu8/?$ /news/nationchat-supports-vgt-project/ [R=301,L]
+RewriteRule ^Q4v1r/?$ /help/faq/ [R=301,L]
+RewriteRule ^QdrCt/?$ /help/faq/ [R=301,L]
+RewriteRule ^R5qmI/?$ /teams/vhost-team/ [R=301,L]
+RewriteRule ^RcnOM/?$ /network-policy/ [R=301,L]
+RewriteRule ^RnSaZ/?$ /help/faq/ [R=301,L]
+RewriteRule ^SYS2Z/?$ /help/ [R=301,L]
+RewriteRule ^Syxu7/?$ /staff/suntop/ [R=301,L]
+RewriteRule ^THQhc/?$ /news/security-configuration-change/ [R=301,L]
+RewriteRule ^TWSzu/?$ /staff/boss/ [R=301,L]
+RewriteRule ^Tf9ar/?$ /staff/blacklist3d/ [R=301,L]
+RewriteRule ^UBgtd/?$ /staff/ralph/ [R=301,L]
+RewriteRule ^UMN6Q/?$ /help/faq/ [R=301,L]
+RewriteRule ^UVOKa/?$ /admin-tools/ [R=301,L]
+RewriteRule ^Uu3B5/?$ /news/we-replaced-bopm-with-iauthd-pl/ [R=301,L]
+RewriteRule ^Uxtlp/?$ /help/faq/ [R=301,L]
+RewriteRule ^V5yUg/?$ /news/blitzed-open-proxy-monitor-bopm-now-running-on-nationchat/ [R=301,L]
+RewriteRule ^V7yur/?$ /routing/documentation/information-for-candidates/ [R=301,L]
+RewriteRule ^Vmgyd/?$ /teams/bnc-team/ [R=301,L]
+RewriteRule ^Wp7Sg/?$ /ts/ [R=301,L]
+RewriteRule ^X5Xqf/?$ / [R=301,L]
+RewriteRule ^XH9Vk/?$ /help/faq/ [R=301,L]
+RewriteRule ^YM4os/?$ /forum/forum-register-confirmation/ [R=301,L]
+RewriteRule ^YgCwp/?$ / [R=301,L]
+RewriteRule ^YjZ47/?$ /routing/server-applications/ [R=301,L]
+RewriteRule ^ZN1jd/?$ /teams/bots-team/ [R=301,L]
+RewriteRule ^ZnsXT/?$ /routing/rules/ [R=301,L]
+RewriteRule ^ZqPQN/?$ /news/goodbye-sandiego-nationchat-org/ [R=301,L]
+RewriteRule ^ZxrYU/?$ /webchat/ [R=301,L]
+RewriteRule ^Zz1Mx/?$ /help/faq/ [R=301,L]
+RewriteRule ^a6yun/?$ /help/faq/ [R=301,L]
+RewriteRule ^aecnx/?$ /staff/stell/ [R=301,L]
+RewriteRule ^amEgW/?$ /help/znc-commands/ [R=301,L]
+RewriteRule ^b6lbX/?$ /staff/shatter/ [R=301,L]
+RewriteRule ^b73eX/?$ /help/faq/ [R=301,L]
+RewriteRule ^cjtk8/?$ /statistics/ [R=301,L]
+RewriteRule ^cuV05/?$ /forum/forum-lost-password/ [R=301,L]
+RewriteRule ^cvYZa/?$ /admin-tools/trust-ipv4-addresses/ [R=301,L]
+RewriteRule ^d2FR0/?$ /help/faq/ [R=301,L]
+RewriteRule ^dB696/?$ /routing/database/ [R=301,L]
+RewriteRule ^dH9ZC/?$ /staff/pagal/ [R=301,L]
+RewriteRule ^dyONR/?$ /staff/ace/ [R=301,L]
+RewriteRule ^fCI2s/?$ /applications/ [R=301,L]
+RewriteRule ^fOz2Q/?$ / [R=301,L]
+RewriteRule ^fbP5q/?$ /routing/ [R=301,L]
+RewriteRule ^g7kZu/?$ /forum/forum-login/ [R=301,L]
+RewriteRule ^hl2gp/?$ /request/ [R=301,L]
+RewriteRule ^iGqng/?$ /news/webchat-generator-chat-room-for-your-site-visitors/ [R=301,L]
+RewriteRule ^iWIlM/?$ /staff/wesnut/ [R=301,L]
+RewriteRule ^jTcCT/?$ / [R=301,L]
+RewriteRule ^jcpG2/?$ /admin-tools/bnc-requests/ [R=301,L]
+RewriteRule ^jrZcf/?$ /staff/ali/ [R=301,L]
+RewriteRule ^k9CUm/?$ /news/bucharest-server-moving-to-a-new-data-center/ [R=301,L]
+RewriteRule ^kER4k/?$ /help/faq/ [R=301,L]
+RewriteRule ^kQVjn/?$ /servers/ [R=301,L]
+RewriteRule ^kwVE8/?$ /help/faq/ [R=301,L]
+RewriteRule ^lPF6f/?$ /help/faq/ [R=301,L]
+RewriteRule ^lVyCe/?$ /news/new-server-online/ [R=301,L]
+RewriteRule ^m2xrA/?$ /help/faq/ [R=301,L]
+RewriteRule ^mgBsM/?$ /request/bnc/ [R=301,L]
+RewriteRule ^nFQn4/?$ /help/faq/ [R=301,L]
+RewriteRule ^nIBn3/?$ /news/the-idlerpg-game/ [R=301,L]
+RewriteRule ^ngkCz/?$ /account/register/ [R=301,L]
+RewriteRule ^nuuAc/?$ /news/idlerpg-contest/ [R=301,L]
+RewriteRule ^nz5XA/?$ /staff/ [R=301,L]
+RewriteRule ^pi3eB/?$ /help/faq/ [R=301,L]
+RewriteRule ^qpLDG/?$ /staff/sangele/ [R=301,L]
+RewriteRule ^r5RfH/?$ /routing/get-trust/ [R=301,L]
+RewriteRule ^seAWj/?$ /help/faq/ [R=301,L]
+RewriteRule ^uRkVB/?$ /news/proxies-and-tor/ [R=301,L]
+RewriteRule ^uSzRg/?$ /webchat-generator/ [R=301,L]
+RewriteRule ^ucBCO/?$ /routing/documentation/routing-committee-procedures/ [R=301,L]
+RewriteRule ^umrOt/?$ /help/faq/ [R=301,L]
+RewriteRule ^vSAIR/?$ /news/help-a-central-nationchat-help-experience-channel/ [R=301,L]
+RewriteRule ^vZgqL/?$ /nationchat-irc-network/ [R=301,L]
+RewriteRule ^wTR5S/?$ /help/faq/ [R=301,L]
+RewriteRule ^wpE5c/?$ /teams/ [R=301,L]
+RewriteRule ^xcVn0/?$ /help/faq/ [R=301,L]
+RewriteRule ^y1a08/?$ /routing/members/ [R=301,L]
+RewriteRule ^y8Y2S/?$ /staff/style/ [R=301,L]
+RewriteRule ^yARRN/?$ /stats/stats-commands/ [R=301,L]
+RewriteRule ^yLp5y/?$ /staff/cardinale/ [R=301,L]
+RewriteRule ^yfctd/?$ /help/bot-commands/ [R=301,L]
+RewriteRule ^zk99n/?$ /news/delink-of-two-servers-and-removal-of-network-staff/ [R=301,L]
+
+# Typo'd link on the old stats pages.
+RewriteRule ^asdadas/layouts/?$ /stats/layouts/ [R=301,L]
+
+# Case variant linked from old pages.
+RewriteRule ^staff/Oaric/?$ /staff/oaric/ [R=301,L]
+
+# Old WordPress endpoints: gone for good.
+RewriteRule ^(wp-admin|wp-includes|wp-content/plugins|wp-content/themes)(/.*)?$ - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [G,L]
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+# Next.js build assets have content hashes in their names: cache them for a
+# year. HTML stays uncached so new deploys show up immediately.
+# Protect sensitive server configs and deploy bookkeeping from visitors
+<FilesMatch "^(config.*\.php|\.deploy-manifest\.json)$">
+    Require all denied
+</FilesMatch>
+
+# Next.js metadata images are emitted without a file extension (/opengraph-image,
+# /icon). LiteSpeed sends no Content-Type for those, and the nosniff header
+# below then blocks social previews from loading them. Force PNG explicitly.
+<FilesMatch "^(opengraph-image|icon)$">
+    ForceType image/png
+</FilesMatch>
+
+# RSS feed: send the feed MIME type that readers expect.
+<FilesMatch "^feed\.xml$">
+    ForceType application/rss+xml
+</FilesMatch>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|woff2?|png|jpe?g|gif|svg|webp|ico)$">
+Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/_next/static/#"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Kept verbatim from the server's previous .htaccess: cPanel manages these.
+# The handler block is what makes .php files run; without it the PHP apps
+# above could be served as plain text, config files and passwords included.
+# ---------------------------------------------------------------------------
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php7_module>
+   php_flag display_errors Off
+   php_value max_execution_time 300
+   php_value max_input_time -1
+   php_value max_input_vars 1000
+   php_value memory_limit 256M
+   php_value post_max_size 1024M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/alt-php80"
+   php_value upload_max_filesize 1024M
+   php_flag zlib.output_compression Off
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors Off
+   php_value max_execution_time 300
+   php_value max_input_time -1
+   php_value max_input_vars 1000
+   php_value memory_limit 256M
+   php_value post_max_size 1024M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/alt-php80"
+   php_value upload_max_filesize 1024M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

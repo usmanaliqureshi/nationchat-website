@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NationCHAT Protocol - The Future of Connectvity</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        neon: {
+                            purple: '#a855f7',
+                            cyan: '#06b6d4',
+                            pink: '#ec4899',
+                        },
+                        dark: {
+                            bg: '#020617', // Slate 950
+                            card: '#0f172a', // Slate 900
+                            border: '#1e293b', // Slate 800
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #020617 0deg, #0f172a 180deg, #1e1b4b 360deg)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glassmorphism & Utilities */
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        .hero-mesh {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: #4c1d95;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: #0e7490;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 30vw;
+            height: 30vw;
+            background: #be185d;
+            animation-delay: -2s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-neon-purple selection:text-white">
+
+    <!-- Ambient Background -->
+    <div class="hero-mesh">
+        <div class="blob blob-1 rounded-full"></div>
+        <div class="blob blob-2 rounded-full"></div>
+        <div class="blob blob-3 rounded-full"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-display font-bold text-xl tracking-wide text-white group-hover:text-glow transition-all">Nation<span
+                            class="text-neon-cyan">CHAT</span></span>
+                    <span class="text-[0.65rem] uppercase tracking-[0.2em] text-gray-400">Protocol Network</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg border border-white/5 transition-all">Home</a>
+                <a href="servers.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Servers</a>
+                <a href="features.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Features</a>
+                <a href="team.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Team</a>
+                <a href="news.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">News</a>
+                <div class="w-px h-6 bg-white/10 mx-2"></div>
+                <a href="webchat.html"
+                    class="group relative px-6 py-2 rounded-lg bg-white text-black font-bold text-sm transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Connect <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-white text-2xl">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6 animate-fade-in-up">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-xs font-medium text-gray-300 tracking-wide uppercase">System Operational • v4.2.0
+                        Active</span>
+                </div>
+
+                <h1
+                    class="text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-tight mb-8 bg-clip-text text-transparent bg-gradient-to-br from-white via-gray-200 to-gray-500 drop-shadow-2xl">
+                    Where the Future <br />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink">Connects.</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Experience the next generation of IRC. encrypted communication,
+                    zero-latency routing, and a community that spans the globe.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="webchat.html"
+                        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-neon-purple to-neon-pink text-white font-bold text-lg shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-satellite-dish"></i> Start Chatting
+                    </a>
+                    <a href="servers.html"
+                        class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-white font-medium hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-network-wired"></i> View Topology
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Decor Elements -->
+        <div
+            class="absolute top-1/2 left-10 w-24 h-24 border border-white/10 rounded-full animate-float hidden lg:block">
+        </div>
+        <div class="absolute bottom-20 right-10 w-32 h-32 border border-white/10 rounded-full animate-float hidden lg:block"
+            style="animation-delay: -2s"></div>
+    </section>
+
+    <!-- Global Stats / Server Grid -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat 1 -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-users text-6xl text-neon-cyan"></i>
+                    </div>
+                    <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Active Users</h3>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-display font-bold text-white">1,248</span>
+                        <span class="text-green-400 text-sm font-medium mb-1"><i class="fa-solid fa-arrow-trend-up"></i>
+                            +12%</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-server text-6xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Active Nodes</h3>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-display font-bold text-white">14</span>
+                        <span class="text-gray-500 text-sm font-medium mb-1">Global</span>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fa-solid fa-shield-halved text-6xl text-neon-pink"></i>
+                    </div>
+                    <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Uptime</h3>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-display font-bold text-white">99.9%</span>
+                        <span class="text-green-500 text-sm font-medium mb-1">Stable</span>
+                    </div>
+                </div>
+
+                <!-- Server Map Mini -->
+                <div
+                    class="glass-card p-6 rounded-2xl relative overflow-hidden group col-span-1 md:col-span-2 lg:col-span-1 flex items-center justify-center">
+                    <div
+                        class="w-full h-full absolute inset-0 bg-gradient-to-br from-neon-purple/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="relative z-10 text-center">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white/10 mx-auto flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-globe text-xl text-white"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-300">Live Map View</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Protocol <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-purple">Features</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Built on robust architecture designed for speed, security,
+                    and scalability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan/20 to-neon-blue/5 mb-6 flex items-center justify-center border border-neon-cyan/20">
+                        <i class="fa-solid fa-fingerprint text-2xl text-neon-cyan"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Encrypted Identity</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        End-to-end SSL encryption standard on all connections. Host masking and secure oper
+                        identification.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple/20 to-fuchsia/5 mb-6 flex items-center justify-center border border-neon-purple/20">
+                        <i class="fa-solid fa-bolt text-2xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Low Latency</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Optimized routing algorithms ensure your messages travel the shortest path across our global
+                        nodes.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-pink/20 to-rose/5 mb-6 flex items-center justify-center border border-neon-pink/20">
+                        <i class="fa-solid fa-robot text-2xl text-neon-pink"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Bot Ecosystem</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Full support for automated clients. Dedicated API endpoints and channels for bot development.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team / Community Peek -->
+    <section class="py-20 border-t border-white/5 bg-black/20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="w-full md:w-1/2">
+                    <h4 class="text-neon-purple font-bold tracking-widest uppercase text-sm mb-2">Community Driven</h4>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-6">Built by Users,<br>For
+                        Users.</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        NationCHAT isn't just a network; it's a living, breathing community. Managed by a dedicated team
+                        of volunteers who are passionate about open communication.
+                    </p>
+                    <a href="team.html"
+                        class="inline-flex items-center gap-2 text-white font-medium border-b border-neon-purple pb-1 hover:text-neon-purple transition-colors">
+                        Meet the Staff <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+                <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Cyberpunk City"
+                        class="rounded-2xl opacity-80 hover:opacity-100 transition-opacity duration-500 shadow-2xl shadow-purple-900/20 translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1516192518150-0d8fee5425e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Data Server"
+                        class="rounded-2xl opacity-80 hover:opacity-100 transition-opacity duration-500 shadow-2xl shadow-cyan-900/20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg border-t border-white/5 pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-sm font-bold">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="font-display font-bold text-lg text-white">Nation<span
+                                class="text-neon-cyan">CHAT</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        The premier IRC network for the modern age. Secure, fast, and always connected.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-all"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-all"><i
+                                class="fa-brands fa-discord"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-all"><i
+                                class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Network</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="servers.html" class="hover:text-neon-cyan transition-colors">Server List</a></li>
+                        <li><a href="routing.html" class="hover:text-neon-cyan transition-colors">Routing Policy</a>
+                        </li>
+                        <li><a href="features.html" class="hover:text-neon-cyan transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-neon-cyan transition-colors">Service Status</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Support</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="help.html" class="hover:text-neon-cyan transition-colors">Help Center</a></li>
+                        <li><a href="contact.html" class="hover:text-neon-cyan transition-colors">Contact Us</a></li>
+                        <li><a href="request.html" class="hover:text-neon-cyan transition-colors">Request VHost</a></li>
+                        <li><a href="request.html" class="hover:text-neon-cyan transition-colors">Request Bot</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Legal</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="policies.html" class="hover:text-neon-cyan transition-colors">Privacy Policy</a>
+                        </li>
+                        <li><a href="policies.html" class="hover:text-neon-cyan transition-colors">Terms of Service</a>
+                        </li>
+                        <li><a href="policies.html" class="hover:text-neon-cyan transition-colors">GDPR</a></li>
+                        <li><a href="policies.html" class="hover:text-neon-cyan transition-colors">Code of Conduct</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-sm">© 2026 NationCHAT Protocol. All rights reserved.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span class="text-xs text-gray-500 font-mono">ALL SYSTEMS OPERATIONAL</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

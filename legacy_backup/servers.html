@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servers - NationCHAT Protocol</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        neon: {
+                            purple: '#a855f7',
+                            cyan: '#06b6d4',
+                            pink: '#ec4899',
+                        },
+                        dark: {
+                            bg: '#020617', // Slate 950
+                            card: '#0f172a', // Slate 900
+                            border: '#1e293b', // Slate 800
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #020617 0deg, #0f172a 180deg, #1e1b4b 360deg)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+        }
+
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Header (Shared) -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-purple-500/20">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-wide text-white">Nation<span
+                            class="text-neon-cyan">CHAT</span></span>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1">
+                <a href="index.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Home</a>
+                <a href="servers.html"
+                    class="px-4 py-2 text-sm font-medium text-white bg-white/5 rounded-lg border border-white/5 transition-all">Servers</a>
+                <a href="features.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Features</a>
+                <a href="team.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">Team</a>
+                <a href="news.html"
+                    class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all">News</a>
+                <div class="w-px h-6 bg-white/10 mx-2"></div>
+                <a href="webchat.html"
+                    class="px-6 py-2 rounded-lg bg-white text-black font-bold text-sm transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:-translate-y-0.5">Connect</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-16 bg-grid">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-dark-bg"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-6">Global <span
+                    class="text-neon-cyan">Topology</span></h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                Our decentralized network spans 3 continents, ensuring low latency and maximum uptime for every user.
+            </p>
+        </div>
+    </section>
+
+    <!-- Map Visualization (Abstract) -->
+    <section class="pb-16 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div
+                class="relative w-full h-[300px] md:h-[400px] glass-card rounded-2xl flex items-center justify-center overflow-hidden mb-12">
+                <!-- Abstract Map Graphic -->
+                <div
+                    class="absolute inset-0 opacity-20 bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-cover bg-center bg-no-repeat">
+                </div>
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-12 w-full max-w-4xl px-4">
+                    <!-- Pin USA -->
+                    <div class="flex flex-col items-center animate-float" style="animation-delay: 0s;">
+                        <div class="w-4 h-4 bg-neon-purple rounded-full shadow-[0_0_20px_#a855f7] mb-2"></div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-black/50 border border-neon-purple/30 text-xs font-bold text-neon-purple backdrop-blur-sm">US-East</span>
+                    </div>
+                    <!-- Pin EU -->
+                    <div class="flex flex-col items-center animate-float" style="animation-delay: -2s;">
+                        <div class="w-4 h-4 bg-neon-cyan rounded-full shadow-[0_0_20px_#06b6d4] mb-2"></div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-black/50 border border-neon-cyan/30 text-xs font-bold text-neon-cyan backdrop-blur-sm">EU-Central</span>
+                    </div>
+                    <!-- Pin Asia -->
+                    <div class="flex flex-col items-center animate-float" style="animation-delay: -4s;">
+                        <div class="w-4 h-4 bg-neon-pink rounded-full shadow-[0_0_20px_#ec4899] mb-2"></div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-black/50 border border-neon-pink/30 text-xs font-bold text-neon-pink backdrop-blur-sm">Asia-Pacific</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Server List -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Region: Americas -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-neon-purple">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-flag-usa text-2xl text-gray-400"></i>
+                            <h3 class="text-2xl font-bold text-white">Americas</h3>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-md bg-green-500/10 text-green-400 text-xs font-bold border border-green-500/20">OPERATIONAL</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors cursor-pointer group">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-white group-hover:text-neon-purple transition-colors">
+                                    irc.nationchat.us</h4>
+                                <span class="text-xs text-gray-500">New York, USA</span>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-400 font-mono">
+                                <span><i class="fa-solid fa-plug text-xs mr-1"></i> 6667 (Plain)</span>
+                                <span class="text-green-400"><i class="fa-solid fa-lock text-xs mr-1"></i> +6697
+                                    (SSL)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Region: Europe -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-neon-cyan">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-earth-europe text-2xl text-gray-400"></i>
+                            <h3 class="text-2xl font-bold text-white">Europe</h3>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-md bg-green-500/10 text-green-400 text-xs font-bold border border-green-500/20">OPERATIONAL</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors cursor-pointer group">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-white group-hover:text-neon-cyan transition-colors">
+                                    irc.nationchat.eu</h4>
+                                <span class="text-xs text-gray-500">Amsterdam, NL</span>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-400 font-mono">
+                                <span><i class="fa-solid fa-plug text-xs mr-1"></i> 6667 (Plain)</span>
+                                <span class="text-green-400"><i class="fa-solid fa-lock text-xs mr-1"></i> +6697
+                                    (SSL)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Region: Asia -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-neon-pink">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-earth-asia text-2xl text-gray-400"></i>
+                            <h3 class="text-2xl font-bold text-white">Asia Pacific</h3>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-md bg-green-500/10 text-green-400 text-xs font-bold border border-green-500/20">OPERATIONAL</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors cursor-pointer group">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-white group-hover:text-neon-pink transition-colors">
+                                    irc.nationchat.asia</h4>
+                                <span class="text-xs text-gray-500">Singapore, SG</span>
+                            </div>
+                            <div class="flex gap-4 text-sm text-gray-400 font-mono">
+                                <span><i class="fa-solid fa-plug text-xs mr-1"></i> 6667 (Plain)</span>
+                                <span class="text-green-400"><i class="fa-solid fa-lock text-xs mr-1"></i> +6697
+                                    (SSL)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Round Robin -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-white">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-nodes text-2xl text-gray-400"></i>
+                            <h3 class="text-2xl font-bold text-white">Round Robin</h3>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20">RECOMMENDED</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors cursor-pointer group">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-white group-hover:text-gray-300 transition-colors">
+                                    irc.nationchat.org</h4>
+                                <span class="text-xs text-gray-500">Global Routing</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-2">Automatically connects you to the nearest available
+                                server.</p>
+                            <div class="flex gap-4 text-sm text-gray-400 font-mono">
+                                <span><i class="fa-solid fa-plug text-xs mr-1"></i> 6667</span>
+                                <span class="text-green-400"><i class="fa-solid fa-lock text-xs mr-1"></i> +6697</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header & Footer Scripts or Components could be loaded here -->
+    <footer class="bg-dark-bg border-t border-white/5 pt-20 pb-10">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            <p>&copy; 2026 NationCHAT Protocol.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
