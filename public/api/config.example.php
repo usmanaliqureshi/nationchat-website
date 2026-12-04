@@ -30,4 +30,8 @@ return [
     // Automation API Gateway (CService & ZNC Provisioning)
     'gateway_url'       => 'https://gateway.nationchat.org',
     'automation_secret' => 'YOUR_AUTOMATION_SECRET_HERE',
+
+    // Cloudflare Turnstile secret key for the BNC request form. Leave empty to
+    // turn the check off. The site key goes in NEXT_PUBLIC_TURNSTILE_SITE_KEY.
+    'turnstile_secret'  => '',
 ];

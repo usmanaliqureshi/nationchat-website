@@ -341,6 +341,40 @@ function nc_call_gateway($endpoint, $payload, $config) {
     }
 }
 
+/**
+ * Check a Cloudflare Turnstile token. Returns true when the token is valid.
+ */
+function nc_verify_turnstile($secret, $token, $ip) {
+    if ($secret === '' || $token === '') {
+        return false;
+    }
+    $post = http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => $ip]);
+    $url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+        $result = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $context = stream_context_create([
+            'http' => [
+                'method'  => 'POST',
+                'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => $post,
+                'timeout' => 10,
+            ],
+        ]);
+        $result = @file_get_contents($url, false, $context);
+    }
+    $decoded = is_string($result) ? json_decode($result, true) : null;
+    return is_array($decoded) && !empty($decoded['success']);
+}
+
 // ------------------------------------------------------------- 7. Automated Email Builders --
 
 function nc_build_x_account_emails($username, $password, $email) {
@@ -877,22 +911,27 @@ if ($is_x_forgot) {
 if ($is_bnc) {
     $nick = $clean_fields['Nickname'] ?? $clean_fields['nickname'] ?? '';
     $x_acc = $clean_fields['X Account'] ?? $clean_fields['xAccount'] ?? '';
-    $user_email = $clean_fields['Email'] ?? $clean_fields['email'] ?? $reply_to;
     $aup = $clean_fields['AUP Agreement'] ?? $clean_fields['aup'] ?? '';
+
+    // Cloudflare Turnstile: enforced once turnstile_secret is set in config.php.
+    $turnstile_secret = trim((string)($config['turnstile_secret'] ?? ''));
+    if ($turnstile_secret !== '') {
+        $token = trim((string)($data['_turnstile'] ?? ''));
+        if (!nc_verify_turnstile($turnstile_secret, $token, $ip)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Please complete the security check and try again.']);
+            exit;
+        }
+    }
 
     if (strtoupper(trim($aup)) !== 'YES') {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'You must accept the Acceptable Use Policy (AUP) to request a BNC account.']);
         exit;
     }
-    if (empty($nick) && empty($x_acc)) {
+    if (empty($x_acc)) {
         http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'Please provide a nickname or X account for your BNC.']);
-        exit;
-    }
-    if (empty($user_email)) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'Please provide a valid email address.']);
+        echo json_encode(['success' => false, 'message' => 'Please enter your X account username.']);
         exit;
     }
 
@@ -900,7 +939,7 @@ if ($is_bnc) {
         [$code, $resp] = nc_call_gateway('/api/automation/bnc/provision', [
             'nickname' => $nick,
             'xAccount' => $x_acc,
-            'email'    => $user_email,
+            'clientIp' => $ip,
         ], $config);
 
         if ($code !== 200 || empty($resp['success'])) {
@@ -914,6 +953,10 @@ if ($is_bnc) {
         $bnc_pass = $resp['password'];
         $vanity_host = $resp['vanity_host'] ?? 'custom';
         $ula = $resp['ula'] ?? 'N/A';
+        // The gateway returns the email registered on the X account; credentials go only there.
+        $user_email = (string)($resp['email'] ?? '');
+        $email_masked = (string)($resp['email_masked'] ?? 'the email on your X account');
+        $x_name = (string)($resp['x_account'] ?? $x_acc);
         $admin_extra_note = "[AUTOMATION SUCCESS: BNC '{$bnc_user}' provisioned with vanity {$vanity_host} ({$ula})]";
 
         // Dispatch credential email to user
@@ -930,14 +973,14 @@ if ($is_bnc) {
             $safe_vanity = htmlspecialchars($vanity_host, ENT_QUOTES, 'UTF-8');
             $safe_u_email = htmlspecialchars($user_email, ENT_QUOTES, 'UTF-8');
             $safe_ip = htmlspecialchars($ip, ENT_QUOTES, 'UTF-8');
-            $admin_text = "Automated BNC Provisioned:\nUsername: {$bnc_user}\nVanity Host: {$vanity_host}\nULA: {$ula}\nEmail: {$user_email}\nIP: {$ip}\n";
+            $admin_text = "Automated BNC Provisioned:\nX Account: {$x_name}\nUsername: {$bnc_user}\nVanity Host: {$vanity_host}\nULA: {$ula}\nEmail: {$user_email}\nIP: {$ip}\n";
             $admin_html = "<div style='font-family:sans-serif;padding:16px;'><h3>Automated BNC Created</h3><p><strong>Username:</strong> {$safe_bnc}<br><strong>Vanity Host:</strong> {$safe_vanity}<br><strong>ULA:</strong> {$ula}<br><strong>Email:</strong> {$safe_u_email}<br><strong>IP:</strong> {$safe_ip}</p></div>";
             nc_send_email($config, $config['to_emails'], "[Automated] BNC Created: {$bnc_user} ({$vanity_host})", $admin_text, $admin_html, $user_email);
         } catch (Exception $_) {}
 
         echo json_encode([
             'success' => true,
-            'message' => "Your ZNC Bouncer account has been created and connected! Credentials have been sent to {$user_email}.",
+            'message' => "Your ZNC Bouncer account has been created and connected! Credentials have been sent to {$email_masked}, the email on your X account.",
         ]);
         exit;
 

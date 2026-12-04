@@ -160,6 +160,14 @@ const config = {
         password: process.env.ZNC_PASSWORD || '',
         spoolDir: process.env.ZNC_SPOOL_DIR || '/var/spool/nationchat',
     },
+    // Abuse limits for the public BNC request form.
+    bnc: {
+        minXAccountAgeDays: num(process.env.BNC_MIN_X_AGE_DAYS, 7),
+        maxPerXAccount: num(process.env.BNC_MAX_PER_X_ACCOUNT, 1),
+        maxPerEmail: num(process.env.BNC_MAX_PER_EMAIL, 1),
+        maxRequestsPerIpPerDay: num(process.env.BNC_MAX_REQUESTS_PER_IP_DAY, 3),
+        disposableDomainsFile: process.env.BNC_DISPOSABLE_DOMAINS_FILE || path.join(__dirname, 'disposable_domains.txt'),
+    },
 };
 
 // ---------------------------------------------------------------------------
@@ -1762,14 +1770,120 @@ app.post('/api/automation/account/reset-password', checkAutomationAuth, async (r
     }
 });
 
+// ---------------------------------------------------------------------------
+// BNC request abuse protection
+//
+// The public form asks only for an X account (no password). To stop people
+// claiming someone else's account, credentials always go to the email that is
+// registered on the X account in cservice, never to an address typed in the
+// form. On top of that: the X account must exist, not be suspended or marked
+// as fraud, be old enough, have a permanent email, and stay within the limits
+// below. A small JSON ledger in the spool folder keeps the counts across
+// restarts.
+// ---------------------------------------------------------------------------
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const X_FLAG_SUSPENDED = 0x01;
+const X_FLAG_FRAUD = 0x08;
+const bncLedgerFile = () => path.join(config.znc.spoolDir, 'bnc-ledger', 'ledger.json');
+const bncInflight = new Set();
+let disposableDomains = null;
+
+function isDisposableEmail(email) {
+    if (!disposableDomains) {
+        disposableDomains = new Set();
+        try {
+            for (const line of fs.readFileSync(config.bnc.disposableDomainsFile, 'utf-8').split('\n')) {
+                const d = line.trim().toLowerCase();
+                if (d && !d.startsWith('#')) disposableDomains.add(d);
+            }
+            log('info', `Loaded ${disposableDomains.size} disposable email domains.`);
+        } catch (err) {
+            log('warn', `Disposable email list not loaded: ${err.message}`);
+        }
+    }
+    // Match the domain and every parent domain (a.b.mailinator.com).
+    const parts = String(email).split('@').pop().toLowerCase().split('.');
+    for (let i = 0; i < parts.length - 1; i++) {
+        if (disposableDomains.has(parts.slice(i).join('.'))) return true;
+    }
+    return false;
+}
+
+// A missing ledger is normal (first run). Any other read error is thrown, so a
+// damaged file stops provisioning instead of being silently overwritten.
+function readBncLedger() {
+    let raw;
+    try {
+        raw = fs.readFileSync(bncLedgerFile(), 'utf-8');
+    } catch (err) {
+        if (err.code === 'ENOENT') return { accounts: [], requests: [] };
+        throw err;
+    }
+    const data = JSON.parse(raw);
+    return {
+        accounts: Array.isArray(data.accounts) ? data.accounts : [],
+        requests: Array.isArray(data.requests) ? data.requests : [],
+    };
+}
+
+function writeBncLedger(ledger) {
+    const file = bncLedgerFile();
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const cutoff = Date.now() - DAY_MS;
+    ledger.requests = ledger.requests.filter((r) => r.ts > cutoff);
+    const tmp = `${file}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(ledger), 'utf-8');
+    fs.renameSync(tmp, file);
+}
+
+// IPv6 users usually hold a whole /64, so count them per /64, not per address.
+function ipLimitKey(ip) {
+    if (!ip.includes(':')) return ip;
+    const groups = ip.split('::');
+    const head = groups[0] ? groups[0].split(':') : [];
+    const tail = groups.length > 1 && groups[1] ? groups[1].split(':') : [];
+    const full = groups.length > 1
+        ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail]
+        : head;
+    return `${full.slice(0, 4).map((g) => (g || '0').toLowerCase().replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
+function maskEmail(email) {
+    const [user, domain] = String(email).split('@');
+    return `${(user || '').slice(0, 1)}***@${domain || ''}`;
+}
+
+// signup_ts is empty for accounts made by the web automation, so fall back to
+// last_updated (set at creation). Older cservice schemas lack signup_ts.
+async function lookupXAccount(name) {
+    const pool = getPgPool();
+    const sql = (created) =>
+        `SELECT id, user_name, email, flags, ${created} AS created FROM users WHERE LOWER(user_name) = LOWER($1);`;
+    let r;
+    try {
+        r = await pool.query(sql('COALESCE(signup_ts, last_updated)'), [name]);
+    } catch (err) {
+        if (err.code !== '42703') throw err; // undefined_column
+        r = await pool.query(sql('last_updated'), [name]);
+    }
+    return r.rows[0] || null;
+}
+
 // BNC Provisioning on ZNC
 app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) => {
-    const { nickname, xAccount, email } = req.body || {};
-    const rawUser = (nickname || xAccount || '').trim();
+    const { nickname, xAccount, clientIp } = req.body || {};
+    const xName = String(xAccount || '').trim();
+    const ip = ipLimitKey(normalizeIp(clientIp));
+
+    if (!xName || xName.length > 32) {
+        return res.status(400).json({ success: false, message: 'Please enter your X account username.' });
+    }
+
+    const rawUser = String(nickname || xName).trim();
     // Sanitize to clean alphanumeric username for ZNC
     const username = rawUser.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 15);
-    const cleanNick = (nickname || username).replace(/[^a-zA-Z0-9_\[\]\\`^{}|-]/g, '').slice(0, 15);
-    const cleanEmail = (email || '').trim().toLowerCase();
+    const cleanNick = String(nickname || username).replace(/[^a-zA-Z0-9_\[\]\\`^{}|-]/g, '').slice(0, 15);
 
     if (!username || username.length < 2) {
         return res.status(400).json({
@@ -1778,17 +1892,89 @@ app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) 
         });
     }
 
-    if (!cleanEmail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) {
-        return res.status(400).json({
+    // 1. Per-IP daily request limit (every attempt counts, successful or not).
+    let ledger;
+    try {
+        ledger = readBncLedger();
+        if (ip !== 'unknown') {
+            const since = Date.now() - DAY_MS;
+            const recent = ledger.requests.filter((r) => r.ip === ip && r.ts > since).length;
+            if (recent >= config.bnc.maxRequestsPerIpPerDay) {
+                return res.status(429).json({
+                    success: false,
+                    message: 'Too many BNC requests from your connection today. Please try again tomorrow, or ask in #NationBNC.'
+                });
+            }
+            ledger.requests.push({ ip, ts: Date.now() });
+            writeBncLedger(ledger);
+        }
+    } catch (err) {
+        log('fatal', 'BNC ledger error:', err.message);
+        return res.status(500).json({ success: false, message: 'BNC requests are unavailable right now. Please try again later.' });
+    }
+
+    // 2. The X account must exist, be in good standing and be old enough.
+    let xUser;
+    try {
+        xUser = await lookupXAccount(xName);
+    } catch (err) {
+        log('fatal', 'BNC X account lookup error:', err.message);
+        return res.status(500).json({ success: false, message: 'Could not check your X account right now. Please try again later.' });
+    }
+    if (!xUser) {
+        return res.status(404).json({
             success: false,
-            message: 'Please provide a valid email address.'
+            message: `X account '${xName}' was not found. Register one at nationchat.org/account/register first.`
         });
     }
+    if ((Number(xUser.flags) || 0) & (X_FLAG_SUSPENDED | X_FLAG_FRAUD)) {
+        return res.status(403).json({ success: false, message: 'This X account cannot request a BNC. Please contact #NationBNC.' });
+    }
+    const minDays = config.bnc.minXAccountAgeDays;
+    const ageDays = (Date.now() / 1000 - (Number(xUser.created) || 0)) / 86400;
+    if (minDays > 0 && ageDays < minDays) {
+        const wait = Math.max(1, Math.ceil(minDays - ageDays));
+        return res.status(403).json({
+            success: false,
+            message: `Your X account must be at least ${minDays} days old to request a BNC. Please try again in ${wait} day(s).`
+        });
+    }
+
+    // 3. Credentials go only to the email registered on the X account.
+    const email = String(xUser.email || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Your X account has no valid email address on file. Please contact #NationBNC.'
+        });
+    }
+    if (isDisposableEmail(email)) {
+        return res.status(400).json({
+            success: false,
+            message: 'The email on your X account is a temporary address. Please change it to a permanent one, or contact #NationBNC.'
+        });
+    }
+
+    // 4. One BNC per X account and per email.
+    const xKey = String(xUser.user_name).toLowerCase();
+    const xCount = ledger.accounts.filter((a) => a.xAccount === xKey).length;
+    const emailCount = ledger.accounts.filter((a) => a.email === email).length;
+    if (xCount >= config.bnc.maxPerXAccount || emailCount >= config.bnc.maxPerEmail) {
+        return res.status(409).json({
+            success: false,
+            message: 'This X account already has a NationCHAT BNC. Please contact #NationBNC if you lost your details.'
+        });
+    }
+    const lockKeys = [`x:${xKey}`, `e:${email}`];
+    if (lockKeys.some((k) => bncInflight.has(k))) {
+        return res.status(409).json({ success: false, message: 'A BNC request for this X account is already in progress.' });
+    }
+    lockKeys.forEach((k) => bncInflight.add(k));
 
     const password = generateRandomPassword(16);
 
     try {
-        // 1. Check if user already exists on ZNC
+        // 5. Check if user already exists on ZNC
         const existingUsers = await zncListUsers();
         if (existingUsers.has(username.toLowerCase())) {
             return res.status(409).json({
@@ -1797,10 +1983,10 @@ app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) 
             });
         }
 
-        // 2. Queue vanity host allocation via nc-znc-provision
+        // 6. Queue vanity host allocation via nc-znc-provision
         const { vanityHost, ula } = await allocateVanityHost(username);
 
-        // 3. Provision user in ZNC controlpanel
+        // 7. Provision user in ZNC controlpanel
         await zncProvisionUser({
             username,
             password,
@@ -1808,7 +1994,15 @@ app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) 
             ula,
         });
 
-        log('irc', `BNC provisioned: ${username} -> ${vanityHost} (${ula})`);
+        log('irc', `BNC provisioned: ${username} -> ${vanityHost} (${ula}) for X account ${xUser.user_name}`);
+
+        try {
+            const fresh = readBncLedger();
+            fresh.accounts.push({ xAccount: xKey, email, username, ts: Date.now() });
+            writeBncLedger(fresh);
+        } catch (err) {
+            log('warn', `BNC ledger not updated for ${username}: ${err.message}`);
+        }
 
         return res.json({
             success: true,
@@ -1819,7 +2013,9 @@ app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) 
             server: 'bnc.nationchat.org',
             ssl_port: 1234,
             plain_port: 4321,
-            email: cleanEmail,
+            x_account: xUser.user_name,
+            email,
+            email_masked: maskEmail(email),
             message: `BNC account '${username}' successfully created and connected.`
         });
     } catch (err) {
@@ -1828,6 +2024,8 @@ app.post('/api/automation/bnc/provision', checkAutomationAuth, async (req, res) 
             success: false,
             message: `BNC provisioning failed: ${err.message}`
         });
+    } finally {
+        lockKeys.forEach((k) => bncInflight.delete(k));
     }
 });
 

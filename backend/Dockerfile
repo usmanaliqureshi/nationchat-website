@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
-COPY server.js ./
+COPY server.js disposable_domains.txt ./
 
 # The official image ships an unprivileged "node" user (uid 1000).
 RUN mkdir -p /app/logs && chown node:node /app/logs

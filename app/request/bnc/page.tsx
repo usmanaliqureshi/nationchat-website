@@ -4,9 +4,12 @@ import { useState } from 'react';
 import Link from 'next/link';
 import PageHero from '../../components/PageHero';
 import { sendFormRequest } from '../../lib/forms';
+import Turnstile, { TURNSTILE_SITE_KEY } from '../../components/Turnstile';
 
 export default function BncRequestPage() {
-    const [form, setForm] = useState({ xAccount: '', nickname: '', email: '', aup: '' });
+    const [form, setForm] = useState({ xAccount: '', nickname: '', aup: '', honey: '' });
+    const [captchaToken, setCaptchaToken] = useState('');
+    const [captchaReset, setCaptchaReset] = useState(0);
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
     const [serverMsg, setServerMsg] = useState<string>('');
 
@@ -20,14 +23,18 @@ export default function BncRequestPage() {
                 {
                     'X Account': form.xAccount,
                     Nickname: form.nickname,
-                    Email: form.email,
                     'AUP Agreement': form.aup.toUpperCase(),
+                    _honey: form.honey,
+                    _turnstile: captchaToken,
                 }
             );
             setStatus('sent');
             if (res?.message) setServerMsg(res.message);
         } catch (err: unknown) {
             setStatus('error');
+            // Turnstile tokens are single-use: get a fresh check for the retry.
+            setCaptchaToken('');
+            setCaptchaReset((n) => n + 1);
             if (err instanceof Error) {
                 setServerMsg(err.message);
             }
@@ -123,7 +130,7 @@ export default function BncRequestPage() {
                                 Request a BNC.
                             </h2>
                             <p className="mt-[6px] text-[14px] leading-[23px] text-[var(--text-secondary)]">
-                                Automated instant setup. Your bouncer credentials will be emailed to your inbox.
+                                Automated instant setup. Your bouncer credentials are emailed to the address registered on your X account.
                             </p>
 
                             <form onSubmit={handleSubmit} className="mt-[24px] space-y-[18px]">
@@ -139,6 +146,9 @@ export default function BncRequestPage() {
                                         placeholder="Your X username"
                                         required
                                     />
+                                    <p className="pt-[8px] text-[12.5px] leading-[21px] text-[var(--text-secondary)]">
+                                        Your X account must be at least 7 days old. One BNC per X account.
+                                    </p>
                                 </div>
                                 <div>
                                     <label htmlFor="nickname" className="block nc-label mb-[7px]">
@@ -153,18 +163,16 @@ export default function BncRequestPage() {
                                         required
                                     />
                                 </div>
-                                <div>
-                                    <label htmlFor="email" className="block nc-label mb-[7px]">
-                                        Email <span className="text-[var(--accent)]">*</span>
-                                    </label>
+                                {/* Honeypot: hidden from people, filled in by bots. */}
+                                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                                    <label htmlFor="nc_extra_field">Leave this field empty</label>
                                     <input
-                                        id="email"
-                                        type="email"
-                                        className="nc-input"
-                                        value={form.email}
-                                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                                        placeholder="you@example.com"
-                                        required
+                                        id="nc_extra_field"
+                                        name="nc_extra_field"
+                                        tabIndex={-1}
+                                        autoComplete="off"
+                                        value={form.honey}
+                                        onChange={(e) => setForm({ ...form, honey: e.target.value })}
                                     />
                                 </div>
                                 <div>
@@ -205,9 +213,11 @@ export default function BncRequestPage() {
                                     </div>
                                 )}
 
+                                <Turnstile onToken={setCaptchaToken} resetKey={captchaReset} />
+
                                 <button
                                     type="submit"
-                                    disabled={status === 'sending'}
+                                    disabled={status === 'sending' || (!!TURNSTILE_SITE_KEY && !captchaToken)}
                                     className="btn-primary h-[48px] w-full rounded-[9px] text-[15px] font-semibold disabled:opacity-60"
                                 >
                                     {status === 'sending'

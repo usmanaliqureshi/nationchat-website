@@ -150,8 +150,9 @@ export default function Header({
                     <nav className="hidden lg:flex items-center ml-auto mr-1 xl:mr-[20px]">
                         {[dropdowns[0], dropdowns[1]].map((dd) => (
                             <div key={dd.label} className="relative group">
-                                <button className={`${navLink(false)} flex items-center`}>
+                                <button className={`${navLink(false)} flex items-center`} aria-haspopup="true">
                                     <span>{dd.label}</span>
+                                    <i className="fa-solid fa-chevron-down ml-[6px] text-[9px] opacity-50 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true"></i>
                                 </button>
                                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 translate-y-1 transition-all duration-200 z-50">
                                     <div className="bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl p-2 min-w-[232px] shadow-[0_24px_48px_-24px_rgba(14,20,23,0.35)]">
@@ -178,8 +179,9 @@ export default function Header({
                         </Link>
 
                         <div className="relative group">
-                            <button className={`${navLink(false)} flex items-center`}>
+                            <button className={`${navLink(false)} flex items-center`} aria-haspopup="true">
                                 <span>{dropdowns[2].label}</span>
+                                <i className="fa-solid fa-chevron-down ml-[6px] text-[9px] opacity-50 transition-transform duration-200 group-hover:rotate-180" aria-hidden="true"></i>
                             </button>
                             <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 translate-y-1 transition-all duration-200 z-50">
                                 <div className="bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl p-2 min-w-[232px] shadow-[0_24px_48px_-24px_rgba(14,20,23,0.35)]">
