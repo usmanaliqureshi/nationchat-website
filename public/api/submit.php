@@ -193,9 +193,9 @@ function nc_send_email($config, $to_emails, $subject, $text_body, $html_body, $r
 
     $ssl_ctx = stream_context_create([
         'ssl' => [
-            'verify_peer'      => false,
-            'verify_peer_name' => false,
-            'allow_self_signed'=> true,
+            'verify_peer'      => true,
+            'verify_peer_name' => true,
+            'allow_self_signed'=> false,
         ]
     ]);
 
@@ -300,8 +300,8 @@ function nc_call_gateway($endpoint, $payload, $config) {
             'X-Automation-Secret: ' . $secret,
             'Accept: application/json',
         ]);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
         $result = curl_exec($ch);
         $http_code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err = curl_error($ch);
@@ -324,8 +324,8 @@ function nc_call_gateway($endpoint, $payload, $config) {
                 'ignore_errors' => true,
             ],
             'ssl' => [
-                'verify_peer' => false,
-                'verify_peer_name' => false,
+                'verify_peer' => true,
+                'verify_peer_name' => true,
             ]
         ];
         $context = stream_context_create($opts);
